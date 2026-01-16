@@ -26,4 +26,20 @@ public class SubscriptionTests
 
         Assert.False(subscription.IsActive());
     }
+
+    [Fact]
+    public void Subscription_ShouldExtend_WhenRenewed()
+    {
+        var startDate = DateTime.Now.AddDays(-20);
+
+        var subscription = new UserSubscription(
+            PlanType.Basic,
+            startDate
+        );
+
+        subscription.Renew();
+
+        Assert.True(subscription.IsActive());
+    }
+
 }
