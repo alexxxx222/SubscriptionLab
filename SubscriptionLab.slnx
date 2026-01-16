@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Subscription.Tests/Subscription.Tests.csproj" />
-  <Project Path="Subscription/Subscription.csproj" />
-</Solution>
