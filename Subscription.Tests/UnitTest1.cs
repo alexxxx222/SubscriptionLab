@@ -42,4 +42,16 @@ public class SubscriptionTests
         Assert.True(subscription.IsActive());
     }
 
+    [Fact]
+    public void Subscription_ShouldChangePlan()
+    {
+        var subscription = new UserSubscription(
+            PlanType.Basic,
+            DateTime.Now
+        );
+
+        subscription.ChangePlan(PlanType.Premium);
+
+        Assert.Equal(PlanType.Premium, subscription.Plan);
+    }
 }
