@@ -19,6 +19,7 @@ public class UserSubscription
 
     public bool IsActive()
     {
-        return true;
+        int durationDays = _plan == PlanType.Basic ? 30 : 90;
+        return DateTime.Now <= _startDate.AddDays(durationDays);
     }
 }
